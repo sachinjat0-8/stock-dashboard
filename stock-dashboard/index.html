@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Stock Dashboard</title>
+    
+    <!-- Link to modern Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to custom styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Import Chart.js for drawing the chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header>
+            <h1>Stock Overview</h1>
+            <p>Real-time analytics and reporting</p>
+        </header>
+
+        <!-- Controls Section -->
+        <div class="controls-card glass-effect">
+            <div class="input-group">
+                <label for="stock-select">Select a Stock</label>
+                <select id="stock-select">
+                    <!-- Default stock choices -->
+                    <option value="AAPL">AAPL (Apple Inc.)</option>
+                    <option value="TSLA">TSLA (Tesla Inc.)</option>
+                    <option value="MSFT">MSFT (Microsoft Corp.)</option>
+                </select>
+            </div>
+            <button id="load-btn" class="btn-primary">
+                <span>Load Data</span>
+                <div class="btn-loader" id="btn-loader"></div>
+            </button>
+        </div>
+
+        <!-- Summary Section (52-week data) -->
+        <div class="summary-section">
+            <div class="stat-card glass-effect animate-in delay-1">
+                <div class="stat-icon">📈</div>
+                <div class="stat-content">
+                    <h3>52-Week High</h3>
+                    <p id="stat-high" class="stat-value">--</p>
+                </div>
+            </div>
+            
+            <div class="stat-card glass-effect animate-in delay-2">
+                <div class="stat-icon">📉</div>
+                <div class="stat-content">
+                    <h3>52-Week Low</h3>
+                    <p id="stat-low" class="stat-value">--</p>
+                </div>
+            </div>
+
+            <div class="stat-card glass-effect animate-in delay-3">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3>Average Close</h3>
+                    <p id="stat-avg" class="stat-value">--</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-container glass-effect animate-in delay-4">
+            <canvas id="stockChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Link to our application logic -->
+    <script src="script.js"></script>
+</body>
+</html>
